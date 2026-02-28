@@ -1,0 +1,50 @@
+# Python
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+.Python
+
+# Virtual Environments
+env/
+venv/
+ENV/
+.venv/
+*.pt
+# Environment Variables (all types)
+.env*
+.susenv
+
+# Django
+*.sqlite3
+db.sqlite3
+media/
+output*.mp4
+
+# IDEs
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs & Backups
+*.log
+*.bak
+*.swp
+
+# Test Outputs (only specific folders)
+test_videos/
+media/alerts/*.mp4
+
+# Generated Files
+*.dump.sql
+*.backup.sql
+# Model Weights
+*.pt
+
+# Dot venv
+.venv/
+# Documentation — DO NOT IGNORE
+# Project Structure.txt  ← UNCOMMENT THIS LINE IF YOU WANT TO COMMIT IT

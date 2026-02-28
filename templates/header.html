@@ -1,0 +1,246 @@
+{% block content %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Exam Monitoring</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Favicon -->
+  <link href="{% static 'img/favicon.ico' %}" rel="icon">
+
+  <!-- Google Web Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Customized Bootstrap Stylesheet -->
+  <link href="{% static 'css/style.css' %}" rel="stylesheet">
+
+  <!-- Custom Inline Styles for Header & Navbar -->
+  <style>
+    /* Topbar styling */
+    /* Improved Topbar Styling */
+    .topbar {
+      background: linear-gradient(90deg, #597a9e 0%, #be2e4b 100%);
+      color: #fff;
+      font-size: 0.9rem;
+      padding: 10px 0;
+      /* Slightly increased vertical padding */
+    }
+
+    .topbar .contact-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      /* Even spacing between items */
+    }
+
+    .topbar .contact-info small {
+      margin: 0;
+      /* Remove extra margin */
+    }
+
+    .topbar .social-icons {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 15px;
+      /* Even spacing between icons */
+    }
+
+    .topbar .social-icons a {
+      font-size: 1.2rem;
+      /* Adjust icon size for clarity */
+      transition: color 0.3s ease;
+      margin: 0;
+      /* Remove extra margin */
+    }
+
+    .topbar .social-icons a:hover {
+      color: #ffe599;
+    }
+
+
+    /* Navbar styling */
+    .navbar {
+      background: linear-gradient(90deg, #80c6ff 0%, #faeeee 100%);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      padding: 1rem 2rem;
+      /* Increased padding for a larger navbar */
+    }
+
+    .navbar:hover {
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .navbar-brand {
+      margin-left: 1rem;
+      /* Move brand to the right */
+    }
+
+    .navbar-brand h1 {
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #007bff;
+      margin: 0;
+    }
+
+    .navbar-brand h1 span {
+      color: #555;
+    }
+
+    .navbar-nav .nav-link {
+      margin: 0 12px;
+      font-weight: 600;
+      transition: color 0.3s, transform 0.3s;
+      position: relative;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #007bff;
+      transform: translateY(-2px);
+    }
+
+    .navbar-nav .nav-link.active {
+      color: #007bff !important;
+    }
+
+    .navbar-nav .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 100%;
+      height: 2px;
+      background-color: #007bff;
+    }
+
+    /* Dropdown menu animation */
+    .dropdown-menu {
+      border: none;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Ensure full-width navbar with no gaps */
+    .nav-container {
+      width: 100%;
+      padding: 0;
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar Start -->
+  <div class="container-fluid nav-container">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container-fluid nav-container">
+        <!-- Brand / Logo (clickable, linking to home) -->
+        <a href="{% url 'index' %}" class="navbar-brand">
+          <h1 class="m-0"><span>SUPER</span>-DETECT</h1>
+        </a>
+        <!-- Toggler (for mobile) -->
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse"
+          aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <!-- Navbar Links -->
+        <div class="collapse navbar-collapse justify-content-end" id="navbarCollapse">
+          <ul class="navbar-nav">
+            {% if request.user.is_authenticated %}
+            <li class="nav-item">
+              <a href="{% url 'index' %}"
+                class="nav-link {% if request.resolver_match.url_name == 'index' %}active{% endif %}">
+                HOME
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="{% url 'malpractice_log' %}"
+                class="nav-link {% if request.resolver_match.url_name == 'malpractice_log' %}active{% endif %}">
+                MALPRACTICE LOGS
+              </a>
+            </li>
+            {% if request.user.is_superuser %}
+            <li class="nav-item">
+              <a href="{% url 'manage_lecture_halls' %}"
+                class="nav-link {% if request.resolver_match.url_name == 'manage_lecture_halls' %}active{% endif %}">
+                MANAGE LECTURE HALLS
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="{% url 'view_teachers' %}"
+                class="nav-link {% if request.resolver_match.url_name == 'view_teachers' %}active{% endif %}">
+                VIEW TEACHERS
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="{% url 'run_cameras_page' %}"
+                class="nav-link {% if request.resolver_match.url_name == 'run_cameras_page' %}active{% endif %}">
+                RUN CAMERAS
+              </a>
+            </li>
+            {% endif %}
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="profileDropdown" role="button" data-toggle="dropdown"
+                aria-haspopup="true" aria-expanded="false">
+                <i class="fas fa-user-circle"></i> {{ request.user.username }}
+              </a>
+              <div class="dropdown-menu dropdown-menu-right" aria-labelledby="profileDropdown">
+                <a class="dropdown-item" href="{% url 'profile' %}">My Profile</a>
+                <a class="dropdown-item" href="{% url 'logout' %}">Logout</a>
+              </div>
+            </li>
+            {% else %}
+            <li class="nav-item">
+              <a href="{% url 'index' %}"
+                class="nav-link {% if request.resolver_match.url_name == 'index' %}active{% endif %}">
+                HOME
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="{% url 'teacher_register' %}"
+                class="nav-link {% if request.resolver_match.url_name == 'teacher_register' %}active{% endif %}">
+                REGISTER
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="{% url 'login' %}"
+                class="nav-link {% if request.resolver_match.url_name == 'login' %}active{% endif %}">
+                LOGIN
+              </a>
+            </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <!-- Navbar End -->
+
+  <!-- Include jQuery, Popper, and Bootstrap JS for dropdown functionality -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>
+{% endblock %}
